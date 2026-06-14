@@ -1,0 +1,67 @@
+<mxfile host="app.diagrams.net" version="24.0.0">
+  <diagram id="03_semantic_search_pipeline" name="03_semantic_search_pipeline">
+    <mxGraphModel dx="1200" dy="760" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="826" math="0" shadow="0">
+  <root>
+    <mxCell id="0" />
+    <mxCell id="1" parent="0" />
+    <mxCell id="d3title" value="How semantic search finds memories by meaning" style="text;html=1;fontSize=24;fontStyle=1;align=center;verticalAlign=middle;fontColor=#1A1A1A;" vertex="1" parent="1">
+      <mxGeometry x="60" y="18" width="1050" height="34" as="geometry" />
+    </mxCell>
+    <mxCell id="d3sub" value="Text becomes a list of numbers (an embedding). Similar meanings get similar numbers, so the closest memories are the most relevant." style="text;html=1;fontSize=13;fontStyle=0;align=center;verticalAlign=middle;fontColor=#666666;" vertex="1" parent="1">
+      <mxGeometry x="60" y="56" width="1050" height="24" as="geometry" />
+    </mxCell>
+    <mxCell id="d3lane1" value="QUERY PATH (at search time)" style="text;html=1;fontSize=11;fontStyle=1;align=left;verticalAlign=middle;fontColor=#999999;" vertex="1" parent="1">
+      <mxGeometry x="80" y="124" width="260" height="20" as="geometry" />
+    </mxCell>
+    <mxCell id="d3q" value="&lt;b&gt;Query&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px'&gt;what does the user&lt;br&gt;like to eat?&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;fontSize=13;shadow=1;arcSize=8;verticalAlign=middle;align=center;" vertex="1" parent="1">
+      <mxGeometry x="80" y="150" width="230" height="70" as="geometry" />
+    </mxCell>
+    <mxCell id="d3qe" value="&lt;b&gt;Embedding model&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px'&gt;text-embedding-3-small&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;fontSize=13;shadow=1;arcSize=8;verticalAlign=middle;align=center;" vertex="1" parent="1">
+      <mxGeometry x="380" y="150" width="200" height="70" as="geometry" />
+    </mxCell>
+    <mxCell id="d3qv" value="&lt;b&gt;query vector&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px'&gt;[0.12, -0.40, 0.07, ...]&lt;br&gt;1536 numbers&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontSize=13;shadow=1;arcSize=8;verticalAlign=middle;align=center;" vertex="1" parent="1">
+      <mxGeometry x="650" y="150" width="230" height="70" as="geometry" />
+    </mxCell>
+    <mxCell id="d3lane2" value="MEMORY PATH (at put time)" style="text;html=1;fontSize=11;fontStyle=1;align=left;verticalAlign=middle;fontColor=#999999;" vertex="1" parent="1">
+      <mxGeometry x="80" y="274" width="260" height="20" as="geometry" />
+    </mxCell>
+    <mxCell id="d3m" value="&lt;b&gt;Stored memories&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px'&gt;I love Italian cuisine&lt;br&gt;I go cycling ...&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;fontSize=13;shadow=1;arcSize=8;verticalAlign=middle;align=center;" vertex="1" parent="1">
+      <mxGeometry x="80" y="300" width="230" height="70" as="geometry" />
+    </mxCell>
+    <mxCell id="d3me" value="&lt;b&gt;Embedding model&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px'&gt;same model, at put() time&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;fontSize=13;shadow=1;arcSize=8;verticalAlign=middle;align=center;" vertex="1" parent="1">
+      <mxGeometry x="380" y="300" width="200" height="70" as="geometry" />
+    </mxCell>
+    <mxCell id="d3mv" value="&lt;b&gt;memory vectors&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px'&gt;[0.11, -0.39, 0.08, ...]&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontSize=13;shadow=1;arcSize=8;verticalAlign=middle;align=center;" vertex="1" parent="1">
+      <mxGeometry x="650" y="300" width="230" height="70" as="geometry" />
+    </mxCell>
+    <mxCell id="d3cmp" value="&lt;b&gt;compare&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px'&gt;cosine similarity&lt;br&gt;(distance on the&lt;br&gt;meaning map)&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8CECC;strokeColor=#B85450;fontSize=12;shadow=1;arcSize=8;verticalAlign=middle;align=center;" vertex="1" parent="1">
+      <mxGeometry x="950" y="225" width="150" height="120" as="geometry" />
+    </mxCell>
+    <mxCell id="d3res" value="&lt;div style='text-align:left'&gt;&lt;b&gt;Ranked results (closest first)&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px'&gt;1. I love Italian cuisine   score 0.89&lt;br&gt;2. Spicy Thai curry   score 0.81&lt;br&gt;3. I go cycling   score 0.42 (lower, less relevant)&lt;/span&gt;&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=12;shadow=1;arcSize=8;verticalAlign=middle;align=center;align=left;verticalAlign=top;spacingLeft=12;spacingTop=8;" vertex="1" parent="1">
+      <mxGeometry x="760" y="440" width="340" height="110" as="geometry" />
+    </mxCell>
+    <mxCell id="d3e1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#555555;strokeWidth=1;fontSize=11;fontColor=#333333;labelBackgroundColor=#FFFFFF;dashed=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="d3q" target="d3qe">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="d3e2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#555555;strokeWidth=1;fontSize=11;fontColor=#333333;labelBackgroundColor=#FFFFFF;dashed=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="d3qe" target="d3qv">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="d3e3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#555555;strokeWidth=1;fontSize=11;fontColor=#333333;labelBackgroundColor=#FFFFFF;dashed=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="d3m" target="d3me">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="d3e4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#555555;strokeWidth=1;fontSize=11;fontColor=#333333;labelBackgroundColor=#FFFFFF;dashed=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="d3me" target="d3mv">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="d3e5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#B85450;strokeWidth=2;fontSize=11;fontColor=#333333;labelBackgroundColor=#FFFFFF;dashed=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.25;entryDx=0;entryDy=0;" edge="1" parent="1" source="d3qv" target="d3cmp">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="d3e6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#B85450;strokeWidth=2;fontSize=11;fontColor=#333333;labelBackgroundColor=#FFFFFF;dashed=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.75;entryDx=0;entryDy=0;" edge="1" parent="1" source="d3mv" target="d3cmp">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="d3e7" value="nearest memories" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#2E6FAF;strokeWidth=2;fontSize=11;fontColor=#333333;labelBackgroundColor=#FFFFFF;dashed=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.7;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="d3cmp" target="d3res">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+  </root>
+</mxGraphModel>
+  </diagram>
+</mxfile>

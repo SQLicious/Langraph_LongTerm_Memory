@@ -1,0 +1,46 @@
+<mxfile host="app.diagrams.net" version="24.0.0">
+  <diagram id="02_anatomy_of_a_memory" name="02_anatomy_of_a_memory">
+    <mxGraphModel dx="1200" dy="760" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="826" math="0" shadow="0">
+  <root>
+    <mxCell id="0" />
+    <mxCell id="1" parent="0" />
+    <mxCell id="d2title" value="Anatomy of a memory: namespace, key, value" style="text;html=1;fontSize=24;fontStyle=1;align=center;verticalAlign=middle;fontColor=#1A1A1A;" vertex="1" parent="1">
+      <mxGeometry x="60" y="18" width="1050" height="34" as="geometry" />
+    </mxCell>
+    <mxCell id="d2sub" value="A store is a filing cabinet. The namespace is a drawer, the key is a folder tab, the value is the sheet of paper inside." style="text;html=1;fontSize=13;fontStyle=0;align=center;verticalAlign=middle;fontColor=#666666;" vertex="1" parent="1">
+      <mxGeometry x="60" y="56" width="1050" height="24" as="geometry" />
+    </mxCell>
+    <mxCell id="d2cab" value="&lt;b&gt;STORE&lt;/b&gt;   the filing cabinet" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#999999;verticalAlign=top;align=left;fontSize=14;spacingLeft=16;spacingTop=12;arcSize=3;dashed=0;" vertex="1" parent="1">
+      <mxGeometry x="60" y="100" width="640" height="470" as="geometry" />
+    </mxCell>
+    <mxCell id="d2ns1" value="&lt;div style='text-align:left'&gt;&lt;b&gt;namespace = (alice, memories)&lt;/b&gt;   &lt;span style='font-size:11px;color:#666'&gt;a drawer&lt;/span&gt;&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=13;shadow=1;arcSize=8;verticalAlign=middle;align=center;verticalAlign=top;align=left;spacingLeft=12;spacingTop=8;" vertex="1" parent="1">
+      <mxGeometry x="100" y="160" width="560" height="180" as="geometry" />
+    </mxCell>
+    <mxCell id="d2i1" value="&lt;div style='text-align:left'&gt;&lt;b&gt;key&lt;/b&gt;: a1b2-c3d4   &lt;span style='color:#888'&gt;folder tab&lt;/span&gt;&lt;br&gt;&lt;b&gt;value&lt;/b&gt;: { food_preference: I like pizza }&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#9DB8D2;fontSize=11;shadow=1;arcSize=8;verticalAlign=middle;align=center;align=left;spacingLeft=10;" vertex="1" parent="1">
+      <mxGeometry x="130" y="210" width="500" height="50" as="geometry" />
+    </mxCell>
+    <mxCell id="d2i2" value="&lt;div style='text-align:left'&gt;&lt;b&gt;key&lt;/b&gt;: e5f6-7890   &lt;span style='color:#888'&gt;folder tab&lt;/span&gt;&lt;br&gt;&lt;b&gt;value&lt;/b&gt;: { name: Alice }&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#9DB8D2;fontSize=11;shadow=1;arcSize=8;verticalAlign=middle;align=center;align=left;spacingLeft=10;" vertex="1" parent="1">
+      <mxGeometry x="130" y="270" width="500" height="50" as="geometry" />
+    </mxCell>
+    <mxCell id="d2ns2" value="&lt;div style='text-align:left'&gt;&lt;b&gt;namespace = (alice, preferences)&lt;/b&gt;   &lt;span style='font-size:11px;color:#666'&gt;another drawer for the same user&lt;/span&gt;&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=13;shadow=1;arcSize=8;verticalAlign=middle;align=center;verticalAlign=top;align=left;spacingLeft=12;spacingTop=8;" vertex="1" parent="1">
+      <mxGeometry x="100" y="360" width="560" height="120" as="geometry" />
+    </mxCell>
+    <mxCell id="d2i3" value="&lt;div style='text-align:left'&gt;&lt;b&gt;key&lt;/b&gt;: 11aa-22bb&lt;br&gt;&lt;b&gt;value&lt;/b&gt;: { theme: dark mode }&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#9DB8D2;fontSize=11;shadow=1;arcSize=8;verticalAlign=middle;align=center;align=left;spacingLeft=10;" vertex="1" parent="1">
+      <mxGeometry x="130" y="410" width="500" height="50" as="geometry" />
+    </mxCell>
+    <mxCell id="d2ns3" value="&lt;div style='text-align:left'&gt;&lt;b&gt;namespace = (bob, memories)&lt;/b&gt;   { fact: plays guitar }   &lt;span style='font-size:11px;color:#666'&gt;a different user, kept separate&lt;/span&gt;&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F0FB;strokeColor=#9DB8D2;fontSize=11;shadow=1;arcSize=8;verticalAlign=middle;align=center;align=left;spacingLeft=12;" vertex="1" parent="1">
+      <mxGeometry x="100" y="500" width="560" height="50" as="geometry" />
+    </mxCell>
+    <mxCell id="d2item" value="&lt;div style='text-align:left'&gt;&lt;b&gt;What search() and get() return: an Item&lt;/b&gt;&lt;br&gt;&lt;br&gt;&lt;b&gt;value&lt;/b&gt;   your dictionary (the memory content)&lt;br&gt;&lt;br&gt;&lt;b&gt;key&lt;/b&gt;   the unique id you gave it&lt;br&gt;&lt;br&gt;&lt;b&gt;namespace&lt;/b&gt;   the drawer it lives in&lt;br&gt;&lt;br&gt;&lt;b&gt;created_at&lt;/b&gt;   when it was first saved&lt;br&gt;&lt;br&gt;&lt;b&gt;updated_at&lt;/b&gt;   when it was last changed&lt;br&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#888'&gt;created_at and updated_at are added by the store for you.&lt;/span&gt;&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;fontSize=12;shadow=1;arcSize=8;verticalAlign=middle;align=center;verticalAlign=top;align=left;spacingLeft=14;spacingTop=12;" vertex="1" parent="1">
+      <mxGeometry x="740" y="160" width="370" height="290" as="geometry" />
+    </mxCell>
+    <mxCell id="d2call" value="&lt;div style='text-align:left'&gt;&lt;b&gt;store.put(namespace, key, value)&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px'&gt;writes one memory. The same key again overwrites it and bumps updated_at.&lt;/span&gt;&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFE6CC;strokeColor=#D79B00;fontSize=12;shadow=1;arcSize=8;verticalAlign=middle;align=center;shape=note;size=14;align=left;spacingLeft=10;verticalAlign=top;spacingTop=8;" vertex="1" parent="1">
+      <mxGeometry x="740" y="470" width="370" height="90" as="geometry" />
+    </mxCell>
+    <mxCell id="d2arrow" value="becomes an Item" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#9673A6;strokeWidth=2;fontSize=11;fontColor=#333333;labelBackgroundColor=#FFFFFF;dashed=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.4;entryDx=0;entryDy=0;" edge="1" parent="1" source="d2i1" target="d2item">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+  </root>
+</mxGraphModel>
+  </diagram>
+</mxfile>

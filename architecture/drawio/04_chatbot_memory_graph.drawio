@@ -1,0 +1,58 @@
+<mxfile host="app.diagrams.net" version="24.0.0">
+  <diagram id="04_chatbot_memory_graph" name="04_chatbot_memory_graph">
+    <mxGraphModel dx="1200" dy="760" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="826" math="0" shadow="0">
+  <root>
+    <mxCell id="0" />
+    <mxCell id="1" parent="0" />
+    <mxCell id="d4title" value="A LangGraph chatbot that remembers you across conversations" style="text;html=1;fontSize=23;fontStyle=1;align=center;verticalAlign=middle;fontColor=#1A1A1A;" vertex="1" parent="1">
+      <mxGeometry x="60" y="18" width="1050" height="34" as="geometry" />
+    </mxCell>
+    <mxCell id="d4sub" value="Each turn flows through two nodes. call_model reads memories and replies; reflect then saves any new facts." style="text;html=1;fontSize=13;fontStyle=0;align=center;verticalAlign=middle;fontColor=#666666;" vertex="1" parent="1">
+      <mxGeometry x="60" y="54" width="1050" height="24" as="geometry" />
+    </mxCell>
+    <mxCell id="d4graph" value="&lt;b&gt;THE GRAPH&lt;/b&gt;   one turn of the conversation runs left to right" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#999999;verticalAlign=top;align=left;fontSize=14;spacingLeft=16;spacingTop=12;arcSize=3;dashed=0;" vertex="1" parent="1">
+      <mxGeometry x="60" y="96" width="1050" height="210" as="geometry" />
+    </mxCell>
+    <mxCell id="d4start" value="&lt;b&gt;START&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;fontSize=13;shadow=1;arcSize=8;verticalAlign=middle;align=center;shape=ellipse;" vertex="1" parent="1">
+      <mxGeometry x="100" y="170" width="90" height="60" as="geometry" />
+    </mxCell>
+    <mxCell id="d4cm" value="&lt;b&gt;call_model&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px'&gt;1. read the user's memories&lt;br&gt;2. answer using them&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;fontSize=13;shadow=1;arcSize=8;verticalAlign=middle;align=center;" vertex="1" parent="1">
+      <mxGeometry x="250" y="160" width="230" height="80" as="geometry" />
+    </mxCell>
+    <mxCell id="d4rf" value="&lt;b&gt;reflect&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px'&gt;3. after the reply, save&lt;br&gt;new facts (add / update)&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;fontSize=13;shadow=1;arcSize=8;verticalAlign=middle;align=center;" vertex="1" parent="1">
+      <mxGeometry x="560" y="160" width="230" height="80" as="geometry" />
+    </mxCell>
+    <mxCell id="d4end" value="&lt;b&gt;END&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;fontSize=13;shadow=1;arcSize=8;verticalAlign=middle;align=center;shape=ellipse;" vertex="1" parent="1">
+      <mxGeometry x="870" y="170" width="90" height="60" as="geometry" />
+    </mxCell>
+    <mxCell id="d4e1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#555555;strokeWidth=2;fontSize=11;fontColor=#333333;labelBackgroundColor=#FFFFFF;dashed=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="d4start" target="d4cm">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="d4e2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#555555;strokeWidth=2;fontSize=11;fontColor=#333333;labelBackgroundColor=#FFFFFF;dashed=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="d4cm" target="d4rf">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="d4e3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#555555;strokeWidth=2;fontSize=11;fontColor=#333333;labelBackgroundColor=#FFFFFF;dashed=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="d4rf" target="d4end">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="d4store" value="&lt;b&gt;STORE&lt;/b&gt;   long-term, shared by all threads&lt;br&gt;&lt;span style='font-size:11px'&gt;(user_id, memories)&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=14;shadow=1;arcSize=8;verticalAlign=middle;align=center;" vertex="1" parent="1">
+      <mxGeometry x="470" y="360" width="360" height="90" as="geometry" />
+    </mxCell>
+    <mxCell id="d4cp" value="&lt;b&gt;CHECKPOINTER&lt;/b&gt;   short-term&lt;br&gt;&lt;span style='font-size:11px'&gt;one transcript per thread_id&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontSize=14;shadow=1;arcSize=8;verticalAlign=middle;align=center;" vertex="1" parent="1">
+      <mxGeometry x="100" y="360" width="300" height="90" as="geometry" />
+    </mxCell>
+    <mxCell id="d4e4" value="asearch(...) read facts" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#2E6FAF;strokeWidth=2;fontSize=11;fontColor=#333333;labelBackgroundColor=#FFFFFF;dashed=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.25;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="d4cm" target="d4store">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="d4e5" value="aput(...) save facts" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#2E6FAF;strokeWidth=2;fontSize=11;fontColor=#333333;labelBackgroundColor=#FFFFFF;dashed=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.75;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="d4rf" target="d4store">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="d4e6" value="append reply to transcript" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#B8860B;strokeWidth=2;fontSize=11;fontColor=#333333;labelBackgroundColor=#FFFFFF;dashed=1;exitX=0.2;exitY=1;exitDx=0;exitDy=0;entryX=0.8;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="d4cm" target="d4cp">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="d4proof" value="&lt;div style='text-align:left'&gt;&lt;b&gt;The proof:&lt;/b&gt;   In &lt;b&gt;conversation-1&lt;/b&gt; the user says: my name is Sara, I am allergic to peanuts. reflect saves both facts to the store.   Later, in a brand new &lt;b&gt;conversation-2&lt;/b&gt; (same user_id, empty transcript), the user asks: what should I avoid eating? call_model searches the store, finds the peanut fact, and answers correctly. The knowledge survived because it lived in the store, not in either thread.&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFE6CC;strokeColor=#D79B00;fontSize=12;shadow=1;arcSize=8;verticalAlign=middle;align=center;align=left;verticalAlign=middle;spacingLeft=14;" vertex="1" parent="1">
+      <mxGeometry x="60" y="500" width="1050" height="90" as="geometry" />
+    </mxCell>
+  </root>
+</mxGraphModel>
+  </diagram>
+</mxfile>

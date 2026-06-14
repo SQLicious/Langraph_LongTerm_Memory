@@ -1,0 +1,10 @@
+# Core LangGraph + LangChain stack for the long-term memory workbook
+langgraph>=0.2.50
+langchain>=0.3.0
+langchain-openai>=0.2.0
+
+# Reads your OpenAI key from the .env file
+python-dotenv>=1.0.1
+
+# Lets Jupyter run inside this folder
+ipykernel>=6.29.0

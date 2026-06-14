@@ -1,0 +1,36 @@
+# secrets (never commit your real keys)
+.env
+
+# python envs and caches
+.venv/
+**/.venv/
+__pycache__/
+**/__pycache__/
+*.pyc
+
+# node
+**/node_modules/
+**/dist/
+
+# generated deck output (rebuild: cd deck/build && python deck.py && python assemble.py)
+deck/build/out/
+
+# built PowerPoint files are large; rebuild them from deck/build sources
+*.pptx
+
+# app runtime data (created on first run)
+project/backend/data/
+
+# OS / editor
+.DS_Store
+*.swp
+.idea/
+.vscode/
+
+# generated SQLite demo db
+*.db
+
+# the multi-tab teaching drawio is large and regenerable (build_teaching_drawio.py)
+architecture/teaching_diagrams.drawio
+# keep the small visual-walkthrough presentation in the repo
+!architecture/LongTermMemory_Visual_Walkthrough.pptx

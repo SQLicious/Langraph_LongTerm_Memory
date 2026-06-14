@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: #0b1020; }
+      body { font-family: "Inter", "Helvetica Neue", Arial, sans-serif; color: #1f2937; }
+
+      .scene { position: absolute; inset: 0; }
+      .bg { position: absolute; inset: 0;
+            background: radial-gradient(1200px 700px at 50% 32%, #ffffff 0%, #eef2fb 55%, #e6ecfa 100%); }
+      .pad { position: absolute; inset: 0; padding: 96px 140px; }
+
+      .eyebrow { font-size: 30px; font-weight: 800; letter-spacing: 3px; color: #6366f1; }
+      .h1 { font-size: 122px; font-weight: 800; color: #111827; line-height: 1.02; letter-spacing: -2px; }
+      .h2 { font-size: 58px; font-weight: 800; color: #111827; letter-spacing: -1px; }
+      .sub { font-size: 40px; font-weight: 500; color: #6b7280; }
+      .cap { position: absolute; left: 140px; right: 140px; bottom: 66px; text-align: center;
+             font-size: 37px; font-weight: 600; color: #374151; }
+
+      .card { position: absolute; border-radius: 26px; box-shadow: 0 18px 40px rgba(15,23,42,0.14); }
+      .store { background: linear-gradient(180deg,#f5f7ff,#e6edff); border: 3px solid #6366f1; }
+      .cabinet { background: linear-gradient(180deg,#eaf2ff,#dbeafe); border: 3px solid #3b82f6; }
+      .panel { background: #ffffff; border-radius: 30px; }
+      .drawer { background: linear-gradient(180deg,#fff7e6,#fdecc4); border: 2.5px solid #f59e0b;
+                display: flex; align-items: center; padding: 0 30px; gap: 18px; }
+      .bubble { background: #ede9fe; border: 3px solid #8b5cf6; border-radius: 28px; padding: 26px 38px;
+                font-weight: 600; color: #3730a3; }
+      .bot { background: #ffffff; border: 3px solid #22c55e; color: #14532d; }
+      .botconfused { background: #fff7ed; border: 3px solid #f97316; color: #9a3412; }
+      .note { background: #dcfce7; border: 2.5px solid #22c55e; border-radius: 18px;
+              display: flex; align-items: center; justify-content: center; text-align: center;
+              padding: 14px 22px; font-weight: 700; font-size: 30px; color: #14532d; }
+      .pill { background: #dcfce7; border: 2px solid #22c55e; border-radius: 22px;
+              padding: 8px 20px; font-size: 26px; font-weight: 700; color: #14532d; }
+      .tag { position: absolute; background: #eef2ff; border: 2px solid #6366f1; border-radius: 24px;
+             padding: 10px 26px; font-size: 30px; font-weight: 800; color: #4338ca; }
+      .redtag { background: #fee2e2; border-color: #ef4444; color: #b91c1c; }
+      .label { font-size: 34px; font-weight: 800; }
+      .small { font-size: 26px; font-weight: 600; color: #6b7280; }
+      .drawerlabel { font-size: 30px; font-weight: 800; color: #92400e; min-width: 250px; }
+      .handle { width: 46px; height: 6px; border-radius: 4px; background: #b45309; margin-left: auto; }
+
+      .avatar { position: absolute; width: 92px; height: 92px; border-radius: 50%;
+                background: #c7d2fe; border: 4px solid #6366f1;
+                display: flex; align-items: center; justify-content: center; }
+      .avatar svg { width: 56px; height: 56px; }
+      .num { position: absolute; width: 56px; height: 56px; border-radius: 50%; background: #4f46e5;
+             color: #fff; font-weight: 800; font-size: 30px; display: flex; align-items: center;
+             justify-content: center; box-shadow: 0 8px 18px rgba(79,70,229,0.45); z-index: 5; }
+      .phead { font-size: 36px; font-weight: 800; }
+      #fadeout { position: absolute; inset: 0; background: #0b1020; opacity: 0; z-index: 90; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="63" data-width="1920" data-height="1080">
+
+      <!-- ===== S1 TITLE ===== -->
+      <div id="s1" class="scene clip" data-start="0" data-duration="5.5" data-track-index="1" style="z-index:1">
+        <div class="bg"></div>
+        <div class="pad" style="display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:34px">
+          <svg id="s1db" width="186" height="196" viewBox="0 0 190 200" fill="none">
+            <ellipse cx="95" cy="40" rx="78" ry="26" fill="#c7d2fe" stroke="#4f46e5" stroke-width="4"/>
+            <path d="M17 40 V160 A78 26 0 0 0 173 160 V40" fill="#dbeafe" stroke="#4f46e5" stroke-width="4"/>
+            <ellipse cx="95" cy="40" rx="78" ry="26" fill="#eef2ff" stroke="#4f46e5" stroke-width="4"/>
+            <ellipse cx="95" cy="92" rx="78" ry="26" fill="none" stroke="#6366f1" stroke-width="3"/>
+            <ellipse cx="95" cy="140" rx="78" ry="26" fill="none" stroke="#6366f1" stroke-width="3"/>
+          </svg>
+          <div id="s1eye" class="eyebrow">LANGGRAPH STORES</div>
+          <div id="s1title" class="h1">Long&#8209;Term Memory</div>
+          <div id="s1sub" class="sub">How an AI assistant remembers you, explained simply</div>
+        </div>
+      </div>
+
+      <!-- ===== S2 THE PROBLEM ===== -->
+      <div id="s2" class="scene clip" data-start="5.0" data-duration="8.7" data-track-index="2" style="z-index:2">
+        <div class="bg"></div>
+        <div id="s2eye" class="eyebrow" style="position:absolute;left:140px;top:88px">FIRST, THE PROBLEM</div>
+        <div id="s2head" class="h2" style="position:absolute;left:140px;top:134px">On its own, an AI forgets after every reply</div>
+
+        <div id="s2u1" class="bubble card" style="left:150px;top:268px;width:540px;font-size:38px">“Hi, I'm Sara!”</div>
+        <div id="s2b1" class="bubble bot card" style="left:1090px;top:268px;width:640px;font-size:38px">“Nice to meet you, Sara!”</div>
+
+        <div id="s2wipe" class="tag redtag" style="left:760px;top:430px">. . . memory wiped . . .</div>
+
+        <div id="s2u2" class="bubble card" style="left:150px;top:548px;width:540px;font-size:38px">“What's my name?”</div>
+        <div id="s2b2" class="bubble botconfused card" style="left:1090px;top:548px;width:640px;font-size:38px">“Sorry, who are you?”</div>
+
+        <div id="s2cap" class="cap">The model keeps nothing between messages. So we have to store what matters, and hand it back.</div>
+      </div>
+
+      <!-- ===== S3 TWO KINDS ===== -->
+      <div id="s3" class="scene clip" data-start="13.2" data-duration="9.3" data-track-index="3" style="z-index:3">
+        <div class="bg"></div>
+        <div id="s3eye" class="eyebrow" style="position:absolute;left:140px;top:88px">TWO KINDS OF MEMORY</div>
+        <div id="s3head" class="h2" style="position:absolute;left:140px;top:134px">A notepad for one chat, a filing room for all of them</div>
+
+        <div id="s3p1" class="card panel" style="left:150px;top:268px;width:780px;height:560px;border:3px solid #d6b656"></div>
+        <div id="s3p1h" class="phead" style="position:absolute;left:196px;top:308px;color:#b45309">SHORT&#8209;TERM</div>
+        <div class="small" style="position:absolute;left:196px;top:356px">the checkpointer</div>
+        <div id="s3chat" class="card" style="left:200px;top:420px;width:680px;height:230px;background:#fffdf5;border:2.5px solid #e7c97a;border-radius:20px;padding:26px 30px;font-size:30px;color:#7c5e1e;line-height:1.5">
+          “hi” → “hello!”<br/>“book a table for 2” → “done!”
+        </div>
+        <div id="s3p1t" class="small" style="position:absolute;left:200px;top:700px;font-size:30px;color:#92400e">Lives inside ONE conversation. Gone when that chat ends.</div>
+
+        <div id="s3p2" class="card panel" style="left:990px;top:268px;width:780px;height:560px;border:3px solid #6366f1"></div>
+        <div id="s3p2h" class="phead" style="position:absolute;left:1036px;top:308px;color:#3730a3">LONG&#8209;TERM</div>
+        <div class="small" style="position:absolute;left:1036px;top:356px">the store</div>
+        <div id="s3db" class="card store" style="left:1036px;top:420px;width:690px;height:230px"></div>
+        <div class="drawer card" style="left:1066px;top:452px;width:630px;height:74px"><div class="drawerlabel">About Sara</div><div class="pill">Name is Sara</div><div class="handle"></div></div>
+        <div class="drawer card" style="left:1066px;top:544px;width:630px;height:74px"><div class="drawerlabel">Food likes</div><div class="pill">No peanuts</div><div class="handle"></div></div>
+        <div id="s3p2t" class="small" style="position:absolute;left:1036px;top:700px;font-size:30px;color:#3730a3">Shared across EVERY conversation. This is what a store is.</div>
+
+        <div id="s3cap" class="cap">This whole course is about the box on the right: the store.</div>
+      </div>
+
+      <!-- ===== S4 SAVING A FACT (step by step) ===== -->
+      <div id="s4" class="scene clip" data-start="22.0" data-duration="10.0" data-track-index="4" style="z-index:4">
+        <div class="bg"></div>
+        <div id="s4eye" class="eyebrow" style="position:absolute;left:140px;top:88px">STEP 1 — WHILE YOU CHAT</div>
+        <div id="s4head" class="h2" style="position:absolute;left:140px;top:134px">A useful fact gets filed away</div>
+
+        <div id="s4av" class="avatar" style="left:150px;top:286px">
+          <svg viewBox="0 0 40 40"><circle cx="20" cy="15" r="9" fill="#4f46e5"/><path d="M5 38 a15 13 0 0 1 30 0 Z" fill="#4f46e5"/></svg>
+        </div>
+        <div id="s4bub" class="bubble card" style="left:280px;top:290px;width:720px;font-size:40px">“I'm allergic to peanuts”</div>
+        <div id="s4n1" class="num" style="left:1030px;top:300px">1</div>
+
+        <div id="s4store" class="card store" style="left:150px;top:556px;width:1620px;height:384px"></div>
+        <div id="s4storelab" class="label" style="position:absolute;left:200px;top:596px;color:#3730a3">MEMORY STORE</div>
+        <div id="s4storesub" class="small" style="position:absolute;left:200px;top:642px">a database that outlives the chat</div>
+        <div id="s4drw1" class="card drawer" style="left:210px;top:700px;width:1500px;height:84px"><div class="drawerlabel">About Sara</div><div class="pill">Name is Sara</div><div class="handle"></div></div>
+        <div id="s4drw2" class="card drawer" style="left:210px;top:822px;width:1500px;height:84px"><div class="drawerlabel">Food likes</div><div class="handle"></div></div>
+
+        <div id="s4note" class="note card" style="left:760px;top:828px;width:420px;height:70px">Allergic to peanuts</div>
+        <div id="s4n2" class="num" style="left:1200px;top:455px">2</div>
+        <div id="s4n3" class="num" style="left:1620px;top:842px">3</div>
+        <div id="s4tag" class="tag" style="left:1190px;top:476px">put( )  &#8594;  save</div>
+        <div id="s4cap" class="cap">1. you say it.   2. the assistant keeps the useful bit.   3. it drops into the right drawer.</div>
+      </div>
+
+      <!-- ===== S5 ANATOMY ZOOM ===== -->
+      <div id="s5" class="scene clip" data-start="31.5" data-duration="10.0" data-track-index="5" style="z-index:5">
+        <div class="bg"></div>
+        <div id="s5eye" class="eyebrow" style="position:absolute;left:140px;top:88px">WHAT IS ONE MEMORY MADE OF?</div>
+        <div id="s5head" class="h2" style="position:absolute;left:140px;top:134px">Cabinet, drawer, note  =  the three real words</div>
+
+        <div id="s5cab" class="card cabinet" style="left:150px;top:268px;width:980px;height:560px"></div>
+        <div id="s5cablab" class="label" style="position:absolute;left:200px;top:300px;color:#1e3a8a">Cabinet  =  user “sara”</div>
+
+        <div id="s5drw" class="card drawer" style="left:200px;top:382px;width:880px;height:410px;flex-direction:column;align-items:flex-start;justify-content:flex-start;padding:26px 34px;gap:18px"></div>
+        <div id="s5drwlab" class="label" style="position:absolute;left:240px;top:410px;color:#92400e;font-size:32px">Drawer  =  section “food_preferences”</div>
+
+        <div id="s5note" class="card" style="left:250px;top:486px;width:780px;height:268px;background:#f0fdf4;border:3px solid #22c55e;border-radius:22px"></div>
+        <div id="s5tab" class="pill" style="position:absolute;left:286px;top:516px;font-size:28px">tab  =  key “k3”</div>
+        <div id="s5paper" style="position:absolute;left:286px;top:586px;font-size:36px;font-weight:700;color:#14532d">paper = value:<br/>{ text: “Allergic to peanuts” }</div>
+
+        <div id="s5map" class="card panel" style="left:1200px;top:300px;width:560px;height:470px;border:3px solid #8b5cf6;padding:36px 40px">
+          <div class="phead" style="color:#6d28d9;margin-bottom:24px">In code that is:</div>
+          <div style="font-size:30px;font-weight:800;color:#4338ca;line-height:1.8">
+            namespace<br/>= ( “sara”, “food_preferences” )<br/><br/>
+            key = “k3”<br/><br/>
+            value = { text: … }
+          </div>
+        </div>
+        <div id="s5cap" class="cap">Namespace picks the cabinet and drawer. Key is the tab. Value is the paper.</div>
+      </div>
+
+      <!-- ===== S6 NEW CONVERSATION RECALLS ===== -->
+      <div id="s6" class="scene clip" data-start="41.0" data-duration="10.5" data-track-index="6" style="z-index:6">
+        <div class="bg"></div>
+        <div id="s6eye" class="eyebrow" style="position:absolute;left:140px;top:88px">STEP 2 — A BRAND NEW CONVERSATION</div>
+        <div id="s6head" class="h2" style="position:absolute;left:140px;top:134px">Different chat, days later, still remembered</div>
+
+        <div id="s6av" class="avatar" style="left:150px;top:282px">
+          <svg viewBox="0 0 40 40"><circle cx="20" cy="15" r="9" fill="#4f46e5"/><path d="M5 38 a15 13 0 0 1 30 0 Z" fill="#4f46e5"/></svg>
+        </div>
+        <div id="s6bub" class="bubble card" style="left:280px;top:286px;width:700px;font-size:38px">“what can I eat tonight?”</div>
+        <div id="s6bot" class="bubble bot card" style="left:760px;top:428px;width:1010px;font-size:37px">“You're allergic to peanuts, so let's avoid those. How about a Margherita pizza?”</div>
+
+        <div id="s6store" class="card store" style="left:150px;top:626px;width:1620px;height:312px"></div>
+        <div id="s6storelab" class="label" style="position:absolute;left:200px;top:660px;color:#3730a3">MEMORY STORE</div>
+        <div id="s6drw" class="card drawer" style="left:210px;top:730px;width:1500px;height:84px"><div class="drawerlabel">Food likes</div><div class="pill">Allergic to peanuts</div><div class="handle"></div></div>
+        <div id="s6note" class="note card" style="left:760px;top:736px;width:420px;height:70px">Allergic to peanuts</div>
+        <div id="s6tag" class="tag" style="left:1200px;top:572px">search( )  &#8594;  read</div>
+        <div id="s6cap" class="cap">It was never typed in this chat. The assistant looked it up in the store.</div>
+      </div>
+
+      <!-- ===== S7 ONE CABINET PER PERSON ===== -->
+      <div id="s7" class="scene clip" data-start="51.0" data-duration="7.5" data-track-index="7" style="z-index:7">
+        <div class="bg"></div>
+        <div id="s7eye" class="eyebrow" style="position:absolute;left:140px;top:88px">STEP 3 — KEPT SEPARATE</div>
+        <div id="s7head" class="h2" style="position:absolute;left:140px;top:134px">One store, one cabinet per person</div>
+
+        <div id="s7ca" class="card cabinet" style="left:150px;top:262px;width:790px;height:530px"></div>
+        <div class="label s7lab" style="position:absolute;left:200px;top:296px;color:#1e3a8a">Sara's cabinet</div>
+        <div class="card drawer s7d" style="left:195px;top:370px;width:700px;height:80px"><div class="drawerlabel">About Sara</div><div class="pill">Name is Sara</div><div class="handle"></div></div>
+        <div class="card drawer s7d" style="left:195px;top:464px;width:700px;height:80px"><div class="drawerlabel">Food likes</div><div class="pill">No peanuts</div><div class="handle"></div></div>
+        <div class="card drawer s7d" style="left:195px;top:558px;width:700px;height:80px"><div class="drawerlabel">Past orders</div><div class="pill">Pizza, May 2</div><div class="handle"></div></div>
+        <div class="card drawer s7d" style="left:195px;top:652px;width:700px;height:80px"><div class="drawerlabel">Chat notes</div><div class="pill">Short replies</div><div class="handle"></div></div>
+
+        <div id="s7cb" class="card cabinet" style="left:980px;top:262px;width:790px;height:530px"></div>
+        <div class="label s7lab" style="position:absolute;left:1030px;top:296px;color:#1e3a8a">Raj's cabinet</div>
+        <div class="card drawer s7d" style="left:1025px;top:370px;width:700px;height:80px"><div class="drawerlabel">About Raj</div><div class="pill">Name is Raj</div><div class="handle"></div></div>
+        <div class="card drawer s7d" style="left:1025px;top:464px;width:700px;height:80px"><div class="drawerlabel">Food likes</div><div class="pill">Loves sushi</div><div class="handle"></div></div>
+        <div class="card drawer s7d" style="left:1025px;top:558px;width:700px;height:80px"><div class="drawerlabel">Past orders</div><div class="handle"></div></div>
+        <div class="card drawer s7d" style="left:1025px;top:652px;width:700px;height:80px"><div class="drawerlabel">Chat notes</div><div class="handle"></div></div>
+
+        <div id="s7cap" class="cap">A search in Sara's cabinet never returns Raj's notes. The namespace keeps them apart.</div>
+      </div>
+
+      <!-- ===== S8 RECAP / OUTRO ===== -->
+      <div id="s8" class="scene clip" data-start="57.5" data-duration="5.5" data-track-index="8" style="z-index:8">
+        <div class="bg"></div>
+        <div class="pad" style="display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:30px">
+          <div id="s8h" class="h2" style="font-size:64px">The whole idea in three lines</div>
+          <div id="s8l1" class="sub" style="font-size:42px;color:#374151"><b style="color:#b45309">Short&#8209;term</b> memory = one conversation</div>
+          <div id="s8l2" class="sub" style="font-size:42px;color:#374151"><b style="color:#3730a3">Long&#8209;term</b> memory = the shared store</div>
+          <div id="s8l3" class="sub" style="font-size:42px;color:#374151">Each person gets their own cabinet of drawers</div>
+        </div>
+      </div>
+
+      <div id="fadeout"></div>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+
+      /* S1 */
+      tl.from("#s1db",    { scale: 0.6, opacity: 0, duration: 0.9, ease: "back.out(1.6)", transformOrigin: "50% 50%" }, 0.2);
+      tl.from("#s1eye",   { y: 24, opacity: 0, duration: 0.6, ease: "power2.out" }, 0.55);
+      tl.from("#s1title", { y: 60, opacity: 0, duration: 0.9, ease: "power4.out" }, 0.7);
+      tl.from("#s1sub",   { y: 34, opacity: 0, duration: 0.7, ease: "power2.out" }, 1.05);
+      tl.to("#s1db",      { y: -14, duration: 1.6, ease: "sine.inOut", yoyo: true, repeat: 1 }, 1.8);
+
+      /* S2 */
+      tl.from("#s2",     { opacity: 0, duration: 0.6, ease: "power1.inOut" }, 5.0);
+      tl.from("#s2eye",  { x: -30, opacity: 0, duration: 0.5, ease: "power2.out" }, 5.3);
+      tl.from("#s2head", { x: -30, opacity: 0, duration: 0.6, ease: "expo.out" }, 5.4);
+      tl.from("#s2u1",   { x: -40, opacity: 0, duration: 0.5, ease: "power3.out" }, 5.8);
+      tl.from("#s2b1",   { x: 40, opacity: 0, duration: 0.5, ease: "power3.out" }, 6.3);
+      tl.from("#s2wipe", { scale: 0.7, opacity: 0, duration: 0.5, ease: "back.out(2)", transformOrigin: "50% 50%" }, 7.2);
+      tl.from("#s2u2",   { x: -40, opacity: 0, duration: 0.5, ease: "power3.out" }, 7.9);
+      tl.from("#s2b2",   { x: 40, opacity: 0, duration: 0.5, ease: "power3.out" }, 8.4);
+      tl.from("#s2cap",  { y: 24, opacity: 0, duration: 0.6, ease: "power2.out" }, 9.3);
+
+      /* S3 */
+      tl.from("#s3",     { opacity: 0, duration: 0.6, ease: "power1.inOut" }, 13.2);
+      tl.from("#s3eye",  { x: -30, opacity: 0, duration: 0.5, ease: "power2.out" }, 13.5);
+      tl.from("#s3head", { x: -30, opacity: 0, duration: 0.6, ease: "expo.out" }, 13.6);
+      tl.from("#s3p1",   { x: -40, opacity: 0, duration: 0.6, ease: "power3.out" }, 14.0);
+      tl.from(["#s3p1h","#s3chat","#s3p1t"], { y: 22, opacity: 0, duration: 0.5, stagger: 0.12, ease: "power2.out" }, 14.3);
+      tl.from("#s3p2",   { x: 40, opacity: 0, duration: 0.6, ease: "power3.out" }, 15.0);
+      tl.from(["#s3p2h","#s3db","#s3p2t"], { y: 22, opacity: 0, duration: 0.5, stagger: 0.12, ease: "power2.out" }, 15.3);
+      tl.from("#s3cap",  { y: 24, opacity: 0, duration: 0.6, ease: "power2.out" }, 16.6);
+
+      /* S4 */
+      tl.from("#s4",        { opacity: 0, duration: 0.6, ease: "power1.inOut" }, 22.0);
+      tl.from("#s4eye",     { x: -30, opacity: 0, duration: 0.5, ease: "power2.out" }, 22.3);
+      tl.from("#s4head",    { x: -30, opacity: 0, duration: 0.6, ease: "expo.out" }, 22.4);
+      tl.from("#s4av",      { scale: 0.6, opacity: 0, duration: 0.5, ease: "back.out(1.7)", transformOrigin: "50% 50%" }, 22.7);
+      tl.from("#s4bub",     { x: -40, opacity: 0, duration: 0.6, ease: "power3.out" }, 22.8);
+      tl.from("#s4n1",      { scale: 0, opacity: 0, duration: 0.4, ease: "back.out(2.2)", transformOrigin: "50% 50%" }, 23.3);
+      tl.from("#s4store",   { y: 50, opacity: 0, duration: 0.7, ease: "power3.out" }, 23.4);
+      tl.from(["#s4storelab","#s4storesub"], { opacity: 0, duration: 0.5, stagger: 0.1 }, 23.7);
+      tl.from("#s4drw1",    { x: 40, opacity: 0, duration: 0.5, ease: "power2.out" }, 23.9);
+      tl.from("#s4drw2",    { x: 40, opacity: 0, duration: 0.5, ease: "power2.out" }, 24.05);
+      tl.from("#s4tag",     { scale: 0.7, opacity: 0, duration: 0.45, ease: "back.out(2)", transformOrigin: "50% 50%" }, 24.4);
+      tl.from("#s4n2",      { scale: 0, opacity: 0, duration: 0.4, ease: "back.out(2.2)", transformOrigin: "50% 50%" }, 24.6);
+      tl.from("#s4note",    { x: -120, y: -520, opacity: 0, duration: 1.0, ease: "power2.inOut" }, 24.8);
+      tl.from("#s4n3",      { scale: 0, opacity: 0, duration: 0.4, ease: "back.out(2.2)", transformOrigin: "50% 50%" }, 26.0);
+      tl.from("#s4cap",     { y: 24, opacity: 0, duration: 0.6, ease: "power2.out" }, 26.4);
+
+      /* S5 */
+      tl.from("#s5",       { opacity: 0, duration: 0.6, ease: "power1.inOut" }, 31.5);
+      tl.from("#s5eye",    { x: -30, opacity: 0, duration: 0.5, ease: "power2.out" }, 31.8);
+      tl.from("#s5head",   { x: -30, opacity: 0, duration: 0.6, ease: "expo.out" }, 31.9);
+      tl.from("#s5cab",    { scale: 0.92, opacity: 0, duration: 0.6, ease: "power3.out", transformOrigin: "0% 0%" }, 32.3);
+      tl.from("#s5cablab", { opacity: 0, x: -16, duration: 0.5, ease: "power2.out" }, 32.6);
+      tl.from("#s5drw",    { scale: 0.94, opacity: 0, duration: 0.6, ease: "power3.out", transformOrigin: "0% 0%" }, 33.0);
+      tl.from("#s5drwlab", { opacity: 0, x: -16, duration: 0.5, ease: "power2.out" }, 33.3);
+      tl.from("#s5note",   { scale: 0.9, opacity: 0, duration: 0.6, ease: "back.out(1.4)", transformOrigin: "0% 50%" }, 33.7);
+      tl.from(["#s5tab","#s5paper"], { y: 20, opacity: 0, duration: 0.5, stagger: 0.15, ease: "power2.out" }, 34.0);
+      tl.from("#s5map",    { x: 40, opacity: 0, duration: 0.6, ease: "power3.out" }, 34.6);
+      tl.from("#s5cap",    { y: 24, opacity: 0, duration: 0.6, ease: "power2.out" }, 35.4);
+
+      /* S6 */
+      tl.from("#s6",        { opacity: 0, duration: 0.6, ease: "power1.inOut" }, 41.0);
+      tl.from("#s6eye",     { x: -30, opacity: 0, duration: 0.5, ease: "power2.out" }, 41.3);
+      tl.from("#s6head",    { x: -30, opacity: 0, duration: 0.6, ease: "expo.out" }, 41.4);
+      tl.from("#s6av",      { scale: 0.6, opacity: 0, duration: 0.5, ease: "back.out(1.7)", transformOrigin: "50% 50%" }, 41.7);
+      tl.from("#s6bub",     { x: -40, opacity: 0, duration: 0.6, ease: "power3.out" }, 41.8);
+      tl.from("#s6store",   { y: 40, opacity: 0, duration: 0.6, ease: "power3.out" }, 42.1);
+      tl.from("#s6storelab",{ opacity: 0, duration: 0.5 }, 42.3);
+      tl.from("#s6drw",     { x: 40, opacity: 0, duration: 0.5, ease: "power2.out" }, 42.4);
+      tl.from("#s6tag",     { scale: 0.7, opacity: 0, duration: 0.45, ease: "back.out(2)", transformOrigin: "50% 50%" }, 42.8);
+      tl.fromTo("#s6note",  { x: 0, y: 0, opacity: 1 }, { x: 70, y: -306, duration: 1.0, ease: "power2.inOut" }, 43.2);
+      tl.to("#s6note",      { opacity: 0, duration: 0.3, ease: "power1.in" }, 44.1);
+      tl.from("#s6bot",     { y: 26, opacity: 0, duration: 0.6, ease: "power3.out" }, 44.3);
+      tl.from("#s6cap",     { y: 24, opacity: 0, duration: 0.6, ease: "power2.out" }, 45.4);
+
+      /* S7 */
+      tl.from("#s7",     { opacity: 0, duration: 0.6, ease: "power1.inOut" }, 51.0);
+      tl.from("#s7eye",  { x: -30, opacity: 0, duration: 0.5, ease: "power2.out" }, 51.3);
+      tl.from("#s7head", { x: -30, opacity: 0, duration: 0.6, ease: "expo.out" }, 51.4);
+      tl.from("#s7ca",   { x: -50, opacity: 0, duration: 0.7, ease: "power3.out" }, 51.7);
+      tl.from("#s7cb",   { x: 50, opacity: 0, duration: 0.7, ease: "power3.out" }, 51.9);
+      tl.from(".s7lab",  { y: 12, opacity: 0, duration: 0.45, stagger: 0.1, ease: "power2.out" }, 52.1);
+      tl.from(".s7d",    { y: 18, opacity: 0, duration: 0.45, stagger: 0.05, ease: "power2.out" }, 52.2);
+      tl.from("#s7cap",  { y: 24, opacity: 0, duration: 0.6, ease: "power2.out" }, 53.8);
+
+      /* S8 */
+      tl.from("#s8",   { opacity: 0, duration: 0.6, ease: "power1.inOut" }, 57.5);
+      tl.from("#s8h",  { y: 30, opacity: 0, duration: 0.6, ease: "power3.out" }, 57.9);
+      tl.from("#s8l1", { y: 24, opacity: 0, duration: 0.5, ease: "power2.out" }, 58.4);
+      tl.from("#s8l2", { y: 24, opacity: 0, duration: 0.5, ease: "power2.out" }, 58.8);
+      tl.from("#s8l3", { y: 24, opacity: 0, duration: 0.5, ease: "power2.out" }, 59.2);
+
+      /* final fade only */
+      tl.to("#fadeout", { opacity: 1, duration: 0.8, ease: "power2.in" }, 62.0);
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
