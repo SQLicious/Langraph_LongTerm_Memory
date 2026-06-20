@@ -37,10 +37,12 @@ def now_iso():
 
 
 # ----------------------------- the LangGraph chatbot --------------------------------
-llm = init_chat_model("openai:gpt-4o-mini")
+llm = init_chat_model("openai:qwen-plus")
 store = InMemoryStore(index={
-    "embed": init_embeddings("openai:text-embedding-3-small"),
-    "dims": 1536,
+    # check_embedding_ctx_length=False -> send raw strings, not token-id arrays
+    # (Qwen/DashScope OpenAI-compat embeddings reject token-id input)
+    "embed": init_embeddings("openai:text-embedding-v3", check_embedding_ctx_length=False),
+    "dims": 1024,
     "fields": ["fact"],
 })
 checkpointer = InMemorySaver()
